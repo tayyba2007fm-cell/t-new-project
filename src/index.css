@@ -1,0 +1,122 @@
+/* 1. Tailwind v4 engine — must be first */
+@import "tailwindcss";
+
+/* 2. Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* 3. Component stylesheets */
+@import "./App.css";
+@import "./components/Home.css";
+@import "./components/ResumeAnalyzerTab.css";
+@import "./components/JobSuggester.css";
+@import "./components/STAROptimizer.css";
+@import "./components/AnalysisReport.css";
+@import "./components/CreateCV.css";
+
+/* =============================================================
+   DESIGN TOKENS
+   ============================================================= */
+:root {
+  /* ── Brand Palette ── */
+  --teal:        #10B981;
+  --teal-dark:   #059669;
+  --teal-light:  #ecfdf5;
+  --teal-glow:   rgba(16, 185, 129, 0.25);
+
+  --green:       #16A34A;
+  --green-dark:  #15803d;
+  --green-light: #f0fdf4;
+
+  --lime:        #84CC16;
+  --lime-light:  #f7fee7;
+
+  /* ── Dark surfaces ── */
+  --sidebar-bg:  #0f172a;
+  --sidebar-bg2: #1e293b;
+
+  /* ── Neutrals ── */
+  --bg:          #f1f5f9;
+  --surface:     #ffffff;
+  --surface-2:   #f8fafc;
+  --border:      #e2e8f0;
+  --border-2:    #cbd5e1;
+
+  /* ── Text ── */
+  --text-h:      #0f172a;
+  --text-b:      #334155;
+  --text-m:      #64748b;
+  --text-l:      #94a3b8;
+
+  /* ── Shadows ── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-teal: 0 8px 32px rgba(16, 185, 129, 0.22);
+
+  /* ── Alias variables ── */
+  --primary-green:      #10B981;
+  --text-muted:         #64748b;
+  --border-light:       #e2e8f0;
+  --light-green-bg:     #ecfdf5;
+  --border-green:       rgba(16,185,129,0.25);
+  --blue-accent:        #3b82f6;
+  --accent-blue:        #3b82f6;
+  --accent-blue-border: rgba(59,130,246,0.25);
+  --light-blue-bg:      rgba(59,130,246,0.05);
+}
+
+/* =============================================================
+   BASE RESET & TYPOGRAPHY
+   ============================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-b);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: 3.875rem; /* offset for fixed topbar */
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border-2); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+/* =============================================================
+   GLOBAL ANIMATIONS
+   ============================================================= */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(0.95); }
+  50%      { opacity: 1;   transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes scan-line {
+  0%   { top: 0%;   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ── Animation helper classes ── */
+.scanner-beam   { animation: scan-line 2.2s linear infinite; }
+.gauge-svg-circle { transition: stroke-dashoffset 1s ease-in-out; }

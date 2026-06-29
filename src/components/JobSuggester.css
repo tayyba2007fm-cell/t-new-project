@@ -1,0 +1,43 @@
+/* =============================================================
+   JOB SUGGESTER / CAREER FINDER COMPONENT STYLES
+   ============================================================= */
+
+/* ── Job Suggestion Card ── */
+.job-suggestion-card {
+  padding: 1.25rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.job-suggestion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Compatibility Badges ── */
+.badge-compatibility {
+  padding: 0.25rem 0.5rem; 
+  border-radius: 0.375rem; 
+  font-size: 0.625rem; 
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-compatibility.high {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--teal);
+}
+
+.badge-compatibility.medium,
+.badge-compatibility.low {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--blue-accent, #2563eb);
+}
+
+/* ── Skills Tags to Learn ── */
+.tag-learn-gap {
+  font-size: 0.625rem; 
+  padding: 1px 6px;
+  background-color: var(--light-blue-bg, rgba(37, 99, 235, 0.05));
+  border-color: var(--accent-blue-border, rgba(37, 99, 235, 0.15));
+  color: var(--accent-blue, #2563eb);
+}
