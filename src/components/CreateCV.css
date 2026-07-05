@@ -27,10 +27,16 @@
 
 /* ── Form Column ── */
 .cv-form-col {
-  @apply flex flex-col gap-0 sticky top-[7.5rem] rounded-2xl shadow-sm overflow-hidden;
+  @apply flex flex-col gap-0 rounded-2xl shadow-sm overflow-hidden;
   background: var(--surface);
   border: 1px solid var(--border);
-  max-height: calc(100vh - 8.5rem);
+}
+
+@media (min-width: 1100px) {
+  .cv-form-col {
+    @apply sticky top-[7.5rem];
+    max-height: calc(100vh - 8.5rem);
+  }
 }
 
 .cv-section-nav {
@@ -248,8 +254,14 @@
 }
 
 .cv-preview-scroll {
-  @apply overflow-y-auto p-6 flex-1 flex justify-center;
-  max-height: calc(100vh - 10rem);
+  @apply p-6 flex-1 flex justify-center;
+}
+
+@media (min-width: 1100px) {
+  .cv-preview-scroll {
+    @apply overflow-y-auto;
+    max-height: calc(100vh - 10rem);
+  }
 }
 
 
@@ -295,6 +307,12 @@
 .cvp-contacts {
   @apply flex flex-wrap justify-center gap-1.5 gap-x-4 text-xs font-medium;
   color: #555;
+}
+
+.cvp-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .cvp-section {
@@ -362,7 +380,7 @@
 }
 
 .cvp-bullets li::before {
-  content: '▸';
+  content: '•';
   position: absolute;
   left: 0;
   color: var(--teal);

@@ -8,7 +8,8 @@ import {
   Briefcase, 
   ListTodo, 
   Info,
-  Compass
+  Compass,
+  ArrowRight
 } from 'lucide-react';
 
 function AnalysisReport({ report, hasJd }) {
@@ -283,7 +284,9 @@ function AnalysisReport({ report, hasJd }) {
                     </div>
 
                     {/* Arrow Spacer */}
-                    <div className="bullet-arrow">➔</div>
+                    <div className="bullet-arrow">
+                      <ArrowRight style={{ width: '1.25rem', height: '1.25rem' }} />
+                    </div>
 
                     {/* After Card */}
                     <div className="bullet-side revised">
